@@ -1,5 +1,5 @@
 " Vimrc for Cadecraft
-" R: v0.6.2, E: 2026/08/16
+" R: v0.6.3, E: 2026/08/16
 
 " Simple
 set nocompatible
@@ -68,7 +68,14 @@ nnoremap <Leader>ww :WritingMode<CR>
 
 " Editing: custom commands
 :command Cdcurr cd %:p:h
-:command WritingMode set background=light breakindent linebreak
+function WritingModeFunction()
+	set background=light breakindent linebreak
+	:map j gj
+	:map k gk
+	:map 0 g0
+	:map $ g$
+endfunction
+:command WritingMode call WritingModeFunction()
 function ListModeFunction()
 	" List Mode makes editing large, formatted personal text files more ergonomic
 	" Note: this function needs only exist in this vimrc; List Mode is generally not meant to be used in Neovim
